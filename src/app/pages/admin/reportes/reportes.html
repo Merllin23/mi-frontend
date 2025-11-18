@@ -1,0 +1,47 @@
+<div class="container mt-4">
+  <h2 class="text-center mb-4 text-danger fw-bold">Reportes de Ventas - {{ sucursalAdmin }}</h2>
+
+  <!-- Botones -->
+  <div class="d-flex justify-content-end mb-3">
+    <button class="btn btn-success me-2" (click)="exportarExcel()">
+      <i class="fas fa-file-excel"></i> Exportar a Excel
+    </button>
+    <button class="btn btn-secondary" (click)="filtrarFechas()">
+      <i class="fas fa-filter"></i> Filtrar Fechas
+    </button>
+  </div>
+
+  <!-- Gráficos -->
+  <div class="row mb-4">
+    <div class="col-md-6">
+      <canvas id="ventasChart"></canvas>
+    </div>
+    <div class="col-md-6">
+      <canvas id="platosChart"></canvas>
+    </div>
+  </div>
+
+  <!-- Tabla reportes -->
+  <table class="table table-striped table-hover align-middle text-center">
+    <thead class="table-danger">
+      <tr>
+        <th># Reporte</th>
+        <th>Fecha</th>
+        <th>Total Ventas (PEN)</th>
+        <th>Platos Más Vendidos</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let rep of reportesFiltrados">
+        <td>{{ rep.idReporte }}</td>
+        <td>{{ rep.fecha }}</td>
+        <td>{{ rep.totalVentas | number:'1.2-2' }}</td>
+        <td>{{ rep.platosMasVendidos }}</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div *ngIf="reportesFiltrados.length===0" class="alert alert-info text-center mt-5">
+    Aún no se ha generado ningún reporte de ventas para tu sucursal.
+  </div>
+</div>

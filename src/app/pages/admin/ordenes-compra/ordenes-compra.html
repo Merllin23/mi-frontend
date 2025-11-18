@@ -1,0 +1,117 @@
+<div class="container mt-4">
+  <h2 class="text-center mb-4 text-danger fw-bold">Órdenes de Compra</h2>
+
+  <!-- Botón agregar orden -->
+  <div class="text-end mb-3">
+    <button class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#modalAgregar">Nueva Orden</button>
+  </div>
+
+  <!-- Tabla órdenes -->
+  <table class="table table-striped table-hover align-middle text-center">
+    <thead class="table-danger">
+      <tr>
+        <th># Orden</th>
+        <th>Proveedor</th>
+        <th>Insumo</th>
+        <th>Cantidad</th>
+        <th>Fecha</th>
+        <th>Estado</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let orden of ordenes"
+          [ngClass]="{
+            'table-warning': orden.estado==='Pendiente',
+            'table-info': orden.estado==='En Tránsito',
+            'table-success': orden.estado==='Recibida'
+          }">
+        <td>{{ orden.idOrden }}</td>
+        <td>{{ orden.proveedor }}</td>
+        <td>{{ orden.insumo }}</td>
+        <td>{{ orden.cantidad }}</td>
+        <td>{{ orden.fecha }}</td>
+        <td>{{ orden.estado }}</td>
+        <td>
+          <button class="btn btn-sm btn-success" data-bs-toggle="modal" data-bs-target="#modalEditar" (click)="seleccionarOrden(orden)">Editar</button>
+          <button class="btn btn-sm btn-danger" data-bs-toggle="modal" data-bs-target="#modalEliminar" (click)="seleccionarOrden(orden)">Cancelar</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div *ngIf="ordenes.length===0" class="alert alert-info text-center mt-5">
+    No hay órdenes de compra activas registradas.
+  </div>
+</div>
+
+<!-- Modal Agregar Orden -->
+<div class="modal fade" id="modalAgregar" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header bg-danger text-white">
+        <h5 class="modal-title">Nueva Orden de Compra</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <input type="text" class="form-control mb-2" placeholder="Proveedor" [(ngModel)]="nuevaOrden.proveedor">
+        <input type="text" class="form-control mb-2" placeholder="Insumo" [(ngModel)]="nuevaOrden.insumo">
+        <input type="text" class="form-control mb-2" placeholder="Cantidad" [(ngModel)]="nuevaOrden.cantidad">
+        <select class="form-select mb-2" [(ngModel)]="nuevaOrden.estado">
+          <option value="Pendiente">Pendiente</option>
+          <option value="En Tránsito">En Tránsito</option>
+          <option value="Recibida">Recibida</option>
+        </select>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+        <button class="btn btn-danger" data-bs-dismiss="modal" (click)="agregarOrden()">Agregar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Editar Orden -->
+<div class="modal fade" id="modalEditar" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content" *ngIf="ordenSeleccionada">
+      <div class="modal-header bg-success text-white">
+        <h5 class="modal-title">Editar Orden de Compra</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <input type="text" class="form-control mb-2" placeholder="Proveedor" [(ngModel)]="ordenSeleccionada.proveedor">
+        <input type="text" class="form-control mb-2" placeholder="Insumo" [(ngModel)]="ordenSeleccionada.insumo">
+        <input type="text" class="form-control mb-2" placeholder="Cantidad" [(ngModel)]="ordenSeleccionada.cantidad">
+        <select class="form-select mb-2" [(ngModel)]="ordenSeleccionada.estado">
+          <option value="Pendiente">Pendiente</option>
+          <option value="En Tránsito">En Tránsito</option>
+          <option value="Recibida">Recibida</option>
+        </select>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+        <button class="btn btn-success" data-bs-dismiss="modal" (click)="guardarCambios()">Guardar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Eliminar Orden -->
+<div class="modal fade" id="modalEliminar" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content" *ngIf="ordenSeleccionada">
+      <div class="modal-header bg-danger text-white">
+        <h5 class="modal-title">Cancelar Orden</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <p>¿Deseas cancelar la orden <strong>{{ ordenSeleccionada.idOrden }}</strong>?</p>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" data-bs-dismiss="modal">No</button>
+        <button class="btn btn-danger" data-bs-dismiss="modal" (click)="eliminarOrden()">Sí, Cancelar</button>
+      </div>
+    </div>
+  </div>
+</div>

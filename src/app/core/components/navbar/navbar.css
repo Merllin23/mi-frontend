@@ -1,0 +1,15 @@
+.navbar-brand {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 2rem;
+}
+
+.btn-outline-light {
+  color: #fff;
+  border-color: #fff;
+}
+
+.btn-outline-light:hover {
+  color: #D50032;
+  background-color: #fff;
+  border-color: #fff;
+}

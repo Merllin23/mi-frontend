@@ -1,0 +1,296 @@
+<div class="container mt-4">
+
+  <div class="card shadow-sm p-4">
+    <h2 class="text-center mb-4 text-danger fw-bold">Gestión de Pedidos</h2>
+
+    <button class="btn btn-danger mb-3"
+            data-bs-toggle="modal"
+            data-bs-target="#modalNuevoPedido">
+    + Agregar Pedido
+    </button>
+    <table class="table table-striped align-middle">
+      <thead class="table-danger text-center">
+      <tr>
+        <th># Pedido</th>
+        <th>Cliente</th>
+        <th>Sucursal</th>
+        <th>Tipo</th>
+        <th>Estado</th>
+        <th>Fecha y Hora</th>
+        <th>Total</th>
+        <th>Acciones</th>
+      </tr>
+      </thead>
+
+      <tbody>
+
+      <tr *ngFor="let pedido of pedidos" class="text-center">
+        <td>{{ pedido.idPedido }}</td>
+        <td>{{ pedido.cliente }}</td>
+        <td>{{ pedido.sucursal }}</td>
+        <td>{{ pedido.tipo }}</td>
+
+        <td>
+          <span class="badge"
+                [ngClass]="{
+                  'bg-warning text-dark': pedido.estado === 'Pendiente',
+                  'bg-info text-dark': pedido.estado === 'En Proceso',
+                  'bg-success': pedido.estado === 'Listo para Entrega' || pedido.estado === 'Listo',
+                  'bg-danger': pedido.estado === 'Cancelado'
+                }">
+            {{ pedido.estado }}
+          </span>
+        </td>
+
+        <td>{{ pedido.fechaHora }}</td>
+        <td><strong>{{ pedido.total }}</strong></td>
+
+        <td class="text-center">
+
+          <!-- Botón abre modal detalle -->
+          <button class="btn btn-sm btn-outline-danger me-1"
+                  data-bs-toggle="modal"
+                  data-bs-target="#modalDetalle">
+            Detalle
+          </button>
+
+          <!-- Botón abre modal actualizar -->
+          <button class="btn btn-sm btn-outline-success"
+                  data-bs-toggle="modal"
+                  data-bs-target="#modalActualizar">
+            Actualizar
+          </button>
+
+        </td>
+      </tr>
+
+      <tr class="table-success text-center">
+        <td>2034</td>
+        <td>Sofía Mendoza</td>
+        <td>Lima Centro</td>
+        <td>Delivery</td>
+        <td><span class="badge bg-success">Listo para Entrega</span></td>
+        <td>15/10/2025 10:15</td>
+        <td><strong>125.50</strong></td>
+        <td>
+          <button class="btn btn-sm btn-outline-danger disabled">Detalle</button>
+          <button class="btn btn-sm btn-outline-success disabled">Cerrar</button>
+        </td>
+      </tr>
+
+      <tr class="table-info text-center">
+        <td>2035</td>
+        <td>Mesa #4 (Salón)</td>
+        <td>Arequipa Sur</td>
+        <td>Salón</td>
+        <td><span class="badge bg-info text-dark">En Proceso</span></td>
+        <td>15/10/2025 10:25</td>
+        <td><strong>85.00</strong></td>
+        <td>
+          <button class="btn btn-sm btn-outline-danger disabled">Detalle</button>
+          <button class="btn btn-sm btn-outline-success disabled">Avanzar</button>
+        </td>
+      </tr>
+
+      <tr class="table-warning text-center">
+        <td>2036</td>
+        <td>Carlos Rivas</td>
+        <td>Cusco Central</td>
+        <td>Recojo en Tienda</td>
+        <td><span class="badge bg-warning text-dark">Pendiente</span></td>
+        <td>15/10/2025 10:28</td>
+        <td><strong>55.90</strong></td>
+        <td>
+          <button class="btn btn-sm btn-outline-danger disabled">Detalle</button>
+          <button class="btn btn-sm btn-outline-success disabled">Iniciar</button>
+        </td>
+      </tr>
+
+      <tr class="text-center">
+        <td>1998</td>
+        <td>Elena Quispe</td>
+        <td>Lima Centro</td>
+        <td>Delivery</td>
+        <td><span class="badge bg-secondary">Completado</span></td>
+        <td>14/10/2025 19:40</td>
+        <td><strong>178.20</strong></td>
+        <td>
+          <button class="btn btn-sm btn-outline-danger disabled">Ver Factura</button>
+          <button class="btn btn-sm btn-outline-secondary disabled">Cerrado</button>
+        </td>
+      </tr>
+
+      </tbody>
+    </table>
+  </div>
+</div>
+
+
+<div class="modal fade" id="modalDetalle" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+
+      <div class="modal-header bg-danger text-white">
+        <h5 class="modal-title">Detalle del Pedido</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+
+      <div class="modal-body">
+        <p><strong>Cliente:</strong> Cliente Ejemplo</p>
+        <p><strong>Sucursal:</strong> Sucursal Norte</p>
+        <p><strong>Tipo:</strong> Delivery</p>
+        <p><strong>Estado:</strong> Pendiente</p>
+        <p><strong>Fecha:</strong> 01/01/2025 12:00</p>
+        <p><strong>Total:</strong> S/ 50.00</p>
+
+        <hr>
+
+        <h6>Items:</h6>
+        <ul>
+          <li>Hamburguesa clásica × 2</li>
+          <li>Gaseosa 500ml × 1</li>
+        </ul>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- MODAL NUEVO PEDIDO -->
+<div class="modal fade" id="modalNuevoPedido" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content">
+
+      <div class="modal-header bg-danger text-white">
+        <h5 class="modal-title">Agregar Nuevo Pedido</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+
+      <div class="modal-body">
+
+        <div class="row mb-3">
+          <div class="col-md-6">
+            <label class="form-label">Cliente</label>
+            <input type="text" class="form-control" placeholder="Nombre del cliente">
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label">Sucursal</label>
+            <select class="form-select">
+              <option>Lima Centro</option>
+              <option>AQP Sur</option>
+              <option>Cusco Central</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+
+          <div class="col-md-4">
+            <label class="form-label">Tipo</label>
+            <select class="form-select">
+              <option>Delivery</option>
+              <option>Salón</option>
+              <option>Recojo en Tienda</option>
+            </select>
+          </div>
+
+          <div class="col-md-4">
+            <label class="form-label">Estado</label>
+            <select class="form-select">
+              <option>Pendiente</option>
+              <option>En Proceso</option>
+              <option>Listo para Entrega</option>
+              <option>Completado</option>
+              <option>Cancelado</option>
+            </select>
+          </div>
+
+          <div class="col-md-4">
+            <label class="form-label">Fecha y Hora</label>
+            <input type="datetime-local" class="form-control">
+          </div>
+
+        </div>
+
+        <hr>
+
+        <h6 class="fw-bold">Items del Pedido</h6>
+
+        <table class="table table-bordered mt-2">
+          <thead class="table-light">
+            <tr>
+              <th>Producto</th>
+              <th>Cantidad</th>
+              <th>Precio</th>
+              <th>Subtotal</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr>
+              <td>Hamburguesa clásica</td>
+              <td>2</td>
+              <td>12.50</td>
+              <td>25.00</td>
+            </tr>
+
+            <tr>
+              <td>Gaseosa 500ml</td>
+              <td>1</td>
+              <td>5.00</td>
+              <td>5.00</td>
+            </tr>
+
+            <tr class="table-danger">
+              <td colspan="3" class="text-end fw-bold">TOTAL</td>
+              <td class="fw-bold">30.00</td>
+            </tr>
+          </tbody>
+        </table>
+
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+        <button class="btn btn-danger" data-bs-dismiss="modal">Guardar</button>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+<div class="modal fade" id="modalActualizar" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+
+      <div class="modal-header bg-success text-white">
+        <h5 class="modal-title">Actualizar Estado</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+
+      <div class="modal-body">
+        <p>Seleccione el nuevo estado para este pedido:</p>
+
+        <select class="form-select">
+          <option>Pendiente</option>
+          <option>En Proceso</option>
+          <option>Listo para Entrega</option>
+          <option>Completado</option>
+          <option>Cancelado</option>
+        </select>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+        <button class="btn btn-success" data-bs-dismiss="modal">Guardar</button>
+      </div>
+
+    </div>
+  </div>
+</div>

@@ -1,0 +1,31 @@
+<div class="container mt-4">
+  <h2 class="text-center mb-4">Métricas</h2>
+
+  <div class="row">
+
+    <!-- Ventas por Mes -->
+    <div class="col-md-6 mb-4">
+      <div class="card shadow-sm p-3 h-100">
+        <h5 class="card-title text-center">Ventas por Mes</h5>
+        <canvas baseChart
+                [data]="ventasMesData"
+                [options]="ventasMesOptions"
+                [type]="ventasMesType">
+        </canvas>
+      </div>
+    </div>
+
+    <!-- Clientes por Ciudad -->
+    <div class="col-md-6 mb-4">
+      <div class="card shadow-sm p-3 h-100">
+        <h5 class="card-title text-center">Clientes por Ciudad</h5>
+        <canvas baseChart
+                [data]="clientesCiudadData"
+                [options]="clientesCiudadOptions"
+                [type]="clientesCiudadType">
+        </canvas>
+      </div>
+    </div>
+
+  </div>
+</div>

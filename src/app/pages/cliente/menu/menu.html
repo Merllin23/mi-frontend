@@ -1,0 +1,98 @@
+<h2 class="text-center mb-4">Menú Pluck</h2>
+
+<div class="row">
+  <div class="col-md-4 mb-4" *ngFor="let p of productos">
+    <div class="card shadow-sm h-100">
+      <img [src]="p.imagen"
+           class="card-img-top img-fluid"
+           style="height: 200px; object-fit: cover;">
+      <div class="card-body text-center">
+        <h5 class="card-title">{{ p.nombre }}</h5>
+        <p class="card-text">{{ p.descripcion }}</p>
+        <p>Precio: S/. <span>{{ p.precio }}</span></p>
+
+        <button class="btn btn-danger w-100"
+                data-bs-toggle="modal"
+                data-bs-target="#addModal"
+                (click)="abrirModal(p)">
+          Agregar al carrito
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL AGREGAR AL CARRITO -->
+<div class="modal fade" id="addModal" tabindex="-1" aria-labelledby="addModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+
+      <div class="modal-header">
+        <h5 class="modal-title" id="addModalLabel">Agregar: {{ productoSeleccionado?.nombre }}</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+      </div>
+
+      <div class="modal-body">
+        <form>
+          <div class="mb-3">
+            <label for="cantidad" class="form-label">Cantidad</label>
+            <input type="number" id="cantidad" min="1" class="form-control"
+                   [(ngModel)]="cantidad" name="cantidad">
+          </div>
+
+          <div class="mb-3">
+            <label for="direccion" class="form-label">Dirección de Entrega</label>
+            <textarea id="direccion" rows="2" class="form-control"
+                      [(ngModel)]="direccion" name="direccion"
+                      placeholder="Ingresa tu dirección"></textarea>
+          </div>
+
+          <div class="mb-3">
+            <label for="metodoPago" class="form-label">Método de Pago</label>
+            <select id="metodoPago" class="form-select" [(ngModel)]="metodoPago" name="metodoPago">
+              <option value="efectivo">Efectivo</option>
+              <option value="tarjeta">Tarjeta de Crédito/Débito</option>
+              <option value="transferencia">Transferencia Bancaria</option>
+            </select>
+          </div>
+
+          <div class="mb-3">
+            <label for="sucursal" class="form-label">Sucursal</label>
+            <select id="sucursal" class="form-select" [(ngModel)]="sucursal" name="sucursal">
+              <option value="centro">Sucursal Centro</option>
+              <option value="norte">Sucursal Norte</option>
+              <option value="sur">Sucursal Sur</option>
+            </select>
+          </div>
+
+          <div class="mb-3" *ngIf="productoSeleccionado">
+            <p class="text-success"><strong>Pedido disponible: Sí</strong></p>
+          </div>
+        </form>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+        <button type="button" class="btn btn-danger" (click)="confirmarPedido()">Confirmar Pedido</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL ÉXITO -->
+<div class="modal fade" id="successModal" tabindex="-1" aria-labelledby="successModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="successModalLabel">Pedido Completado</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+      </div>
+      <div class="modal-body">
+        <p>¡Tu pedido ha sido completado exitosamente!</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-danger" data-bs-dismiss="modal">Cerrar</button>
+      </div>
+    </div>
+  </div>
+</div>

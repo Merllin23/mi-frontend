@@ -1,0 +1,56 @@
+<div class="container mt-4">
+  <h2 class="text-center mb-4">Pedidos Pendientes</h2>
+  <p class="text-center text-muted mb-4">
+    Monitorea los pedidos en proceso y su estado actual.
+  </p>
+
+  <div class="d-flex justify-content-start mb-3">
+    <button class="btn btn-warning me-2" (click)="filtrarEstado('Pendiente')">Pendientes</button>
+    <button class="btn btn-info me-2" (click)="filtrarEstado('En Proceso')">En Proceso</button>
+    <button class="btn btn-success me-2" (click)="filtrarEstado('Listo para Entrega')">Listos para Entrega</button>
+    <button class="btn btn-secondary" (click)="filtrarEstado('')">Todos</button>
+  </div>
+
+  <div class="table-responsive">
+    <table class="table table-striped table-hover">
+      <thead class="table-danger">
+        <tr>
+          <th>N° Pedido</th>
+          <th>Sucursal</th>
+          <th>Cliente</th>
+          <th>Hora del Pedido</th>
+          <th>Estado Actual</th>
+          <th>Detalle</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let pedido of pedidosFiltrados"
+            [ngClass]="{
+              'table-warning': pedido.estado === 'Pendiente',
+              'table-info': pedido.estado === 'En Proceso',
+              'table-success': pedido.estado === 'Listo para Entrega'
+            }">
+          <td>{{ pedido.idPedido }}</td>
+          <td>{{ pedido.sucursal }}</td>
+          <td>{{ pedido.cliente }}</td>
+          <td>{{ pedido.fechaHoraPedido | date:'HH:mm' }}</td>
+          <td>{{ pedido.estado }}</td>
+          <td>
+            <button class="btn btn-sm btn-outline-danger" [disabled]="true">Ver Platos</button>
+          </td>
+          <td>
+            <button *ngIf="pedido.estado !== 'Listo para Entrega'" 
+                    class="btn btn-sm btn-primary">Avanzar Estado</button>
+            <button *ngIf="pedido.estado === 'Listo para Entrega'" 
+                    class="btn btn-sm btn-success">Cerrar Pedido</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div *ngIf="pedidosFiltrados.length === 0" class="alert alert-info text-center mt-5">
+    ¡Excelente! No hay pedidos pendientes en este momento.
+  </div>
+</div>
